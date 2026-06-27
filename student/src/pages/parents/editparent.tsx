@@ -9,15 +9,6 @@ import {
 
 import "./editparent.css";
 
-
-import {
-  Parent,
-  getParentById,
-  updateParent,
-} from "../../services/parentService";
-
-import "./editparent.css";
-
 const EditParent: React.FC = () => {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -25,10 +16,11 @@ const EditParent: React.FC = () => {
   const [parent, setParent] = useState<Parent>({
     id: 0,
     parentName: "",
-    parentId: "",
+    fatherName: "",
+    motherName: "",
     studentName: "",
-    relationship: "",
-    occupation: "",
+    rollNo: "",
+    department: "",
     email: "",
     phone: "",
     address: "",
@@ -69,15 +61,16 @@ const EditParent: React.FC = () => {
 
     if (
       !parent.parentName ||
-      !parent.parentId ||
+      !parent.fatherName ||
+      !parent.motherName ||
       !parent.studentName ||
-      !parent.relationship ||
-      !parent.occupation ||
+      !parent.rollNo ||
+      !parent.department ||
       !parent.email ||
       !parent.phone ||
       !parent.address
     ) {
-      alert("Please fill all the fields.");
+      alert("Please fill all fields.");
       return;
     }
 
@@ -90,7 +83,6 @@ const EditParent: React.FC = () => {
 
   return (
     <div className="editparent-container">
-
       <div className="editparent-card">
 
         <h1>Edit Parent</h1>
@@ -107,9 +99,17 @@ const EditParent: React.FC = () => {
 
           <input
             type="text"
-            name="parentId"
-            placeholder="Parent ID"
-            value={parent.parentId}
+            name="fatherName"
+            placeholder="Father Name"
+            value={parent.fatherName}
+            onChange={handleChange}
+          />
+
+          <input
+            type="text"
+            name="motherName"
+            placeholder="Mother Name"
+            value={parent.motherName}
             onChange={handleChange}
           />
 
@@ -123,17 +123,17 @@ const EditParent: React.FC = () => {
 
           <input
             type="text"
-            name="relationship"
-            placeholder="Relationship"
-            value={parent.relationship}
+            name="rollNo"
+            placeholder="Roll Number"
+            value={parent.rollNo}
             onChange={handleChange}
           />
 
           <input
             type="text"
-            name="occupation"
-            placeholder="Occupation"
-            value={parent.occupation}
+            name="department"
+            placeholder="Department"
+            value={parent.department}
             onChange={handleChange}
           />
 
@@ -176,7 +176,6 @@ const EditParent: React.FC = () => {
         </form>
 
       </div>
-
     </div>
   );
 };

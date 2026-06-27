@@ -25,10 +25,10 @@ const STORAGE_KEY = "parents";
 // ===============================
 
 export const getParents = (): Parent[] => {
-  const parents = localStorage.getItem(STORAGE_KEY);
+  const data = localStorage.getItem(STORAGE_KEY);
 
-  if (parents) {
-    return JSON.parse(parents);
+  if (data) {
+    return JSON.parse(data);
   }
 
   return [];
