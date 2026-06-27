@@ -1,0 +1,136 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ================= CONTAINER ================= */
+
+.viewparents-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff8e8, #ffe3a3);
+  padding: 40px;
+}
+
+/* ================= CARD ================= */
+
+.viewparents-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.viewparents-card h1 {
+  text-align: center;
+  color: #f5a623;
+  margin-bottom: 30px;
+  font-size: 32px;
+}
+
+/* ================= NO DATA ================= */
+
+.no-data {
+  text-align: center;
+  color: #777;
+  font-size: 18px;
+  margin: 30px 0;
+}
+
+/* ================= TABLE ================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+}
+
+thead {
+  background: #f5a623;
+  color: white;
+}
+
+th,
+td {
+  border: 1px solid #dddddd;
+  padding: 15px;
+  text-align: center;
+}
+
+tbody tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+tbody tr:hover {
+  background: #fff5dc;
+}
+
+/* ================= BUTTONS ================= */
+
+.edit-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 15px;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.edit-btn:hover {
+  background: #218838;
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  background: #c82333;
+}
+
+/* ================= DASHBOARD BUTTON ================= */
+
+.dashboard-btn {
+  display: block;
+  margin: auto;
+  background: #f5a623;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 25px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.dashboard-btn:hover {
+  background: #d98b00;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .viewparents-container {
+    padding: 20px;
+  }
+
+  .viewparents-card {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 1200px;
+  }
+}

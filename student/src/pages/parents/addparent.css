@@ -1,0 +1,161 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ================= CONTAINER ================= */
+
+.parent-container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff8e8, #ffe3a3);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px;
+}
+
+/* ================= CARD ================= */
+
+.parent-card {
+  width: 550px;
+  background: #ffffff;
+
+  border-radius: 20px;
+
+  padding: 40px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.parent-card h1 {
+  text-align: center;
+
+  color: #f5a623;
+
+  margin-bottom: 30px;
+
+  font-size: 32px;
+}
+
+/* ================= FORM ================= */
+
+.parent-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= INPUTS ================= */
+
+.parent-card input,
+.parent-card select,
+.parent-card textarea {
+
+  width: 100%;
+
+  margin-bottom: 18px;
+
+  border: 1px solid #dddddd;
+
+  border-radius: 12px;
+
+  padding: 15px;
+
+  font-size: 16px;
+
+  outline: none;
+
+  transition: 0.3s;
+}
+
+.parent-card input {
+  height: 55px;
+}
+
+.parent-card textarea {
+  resize: none;
+  height: 90px;
+}
+
+.parent-card input:focus,
+.parent-card select:focus,
+.parent-card textarea:focus {
+
+  border-color: #f5a623;
+
+  box-shadow: 0 0 8px rgba(245, 166, 35, 0.3);
+
+}
+
+/* ================= BUTTON ================= */
+
+.parent-card button {
+
+  width: 100%;
+
+  height: 55px;
+
+  margin-top: 10px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: linear-gradient(to right, #f7c14d, #f5a623);
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.parent-card button:hover {
+
+  transform: translateY(-2px);
+
+}
+
+/* ================= BACK BUTTON ================= */
+
+.back-btn {
+
+  background: #555 !important;
+
+}
+
+.back-btn:hover {
+
+  background: #333 !important;
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 600px) {
+
+  .parent-card {
+
+    width: 100%;
+
+    padding: 30px 20px;
+
+  }
+
+  .parent-card h1 {
+
+    font-size: 26px;
+
+  }
+
+}

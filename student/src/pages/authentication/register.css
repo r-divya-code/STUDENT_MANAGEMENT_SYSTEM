@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#FFF7DF,#FFD67A);
+}
+
+.register-container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.register-card{
+    width:460px;
+    background:#fff;
+    border-radius:25px;
+    padding:45px 40px;
+    text-align:center;
+    box-shadow:0 10px 35px rgba(0,0,0,.15);
+}
+
+/* ================= LOGO ================= */
+
+.logo{
+    margin-bottom:20px;
+}
+
+.logo svg{
+    font-size:120px;
+    color:#F7B731;
+}
+
+/* ================= TITLE ================= */
+
+.register-card h1{
+    font-size:34px;
+    color:#222;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#777;
+    font-size:18px;
+    margin-bottom:25px;
+}
+
+/* ================= DIVIDER ================= */
+
+.divider{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.divider::before,
+.divider::after{
+    content:"";
+    width:110px;
+    height:1px;
+    background:#ececec;
+}
+
+.divider span{
+    margin:0 12px;
+    color:#F7B731;
+    font-size:18px;
+}
+
+/* ================= INPUTS ================= */
+
+.input-group{
+    position:relative;
+    margin-bottom:18px;
+}
+
+.input-group input{
+    width:100%;
+    height:60px;
+
+    border:1px solid #ececec;
+    border-radius:15px;
+
+    padding-left:55px;
+    padding-right:55px;
+
+    font-size:16px;
+    outline:none;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.05);
+    transition:.3s;
+}
+
+.input-group input::placeholder{
+    color:#b8b8b8;
+}
+
+.input-group input:focus{
+    border:1px solid #F7B731;
+    box-shadow:0 5px 18px rgba(247,183,49,.25);
+}
+
+/* ================= ICONS ================= */
+
+.icon{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#F7B731;
+    font-size:18px;
+}
+
+.eye-icon{
+    position:absolute;
+    right:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#999;
+    cursor:pointer;
+}
+
+/* ================= BUTTON ================= */
+
+.register-btn{
+    width:100%;
+    height:60px;
+    margin-top:15px;
+
+    border:none;
+    border-radius:15px;
+
+    background:linear-gradient(to right,#FDBA2D,#FFC94A);
+
+    color:#111;
+    font-size:22px;
+    font-weight:700;
+
+    cursor:pointer;
+    transition:.3s;
+
+    box-shadow:0 8px 20px rgba(247,183,49,.30);
+}
+
+.register-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(247,183,49,.40);
+}
+
+/* ================= LOGIN LINK ================= */
+
+.bottom-text{
+    margin-top:25px;
+    color:#555;
+    font-size:15px;
+}
+
+.bottom-text a{
+    color:#F7B731;
+    text-decoration:none;
+    font-weight:600;
+    margin-left:6px;
+}
+
+.bottom-text a:hover{
+    text-decoration:underline;
+}
+
+/* ================= BOTTOM DIVIDER ================= */
+
+.bottom-divider{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:30px;
+}
+
+.bottom-divider::before,
+.bottom-divider::after{
+    content:"";
+    width:110px;
+    height:1px;
+    background:#ececec;
+}
+
+.bottom-divider span{
+    margin:0 10px;
+    color:#F7B731;
+    font-size:18px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:500px){
+
+    .register-card{
+        width:100%;
+        padding:35px 25px;
+    }
+
+    .register-card h1{
+        font-size:28px;
+    }
+
+    .logo svg{
+        font-size:90px;
+    }
+
+}

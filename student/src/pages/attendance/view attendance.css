@@ -1,0 +1,213 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+/* ================= CONTAINER ================= */
+
+.viewattendance-container{
+
+    min-height:100vh;
+
+    background:linear-gradient(135deg,#FFF8E8,#FFE3A3);
+
+    padding:40px;
+
+}
+
+/* ================= CARD ================= */
+
+.viewattendance-card{
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+}
+
+.viewattendance-card h1{
+
+    text-align:center;
+
+    color:#F5A623;
+
+    margin-bottom:30px;
+
+    font-size:32px;
+
+}
+
+/* ================= NO DATA ================= */
+
+.no-data{
+
+    text-align:center;
+
+    color:#777;
+
+    font-size:18px;
+
+    margin:30px 0;
+
+}
+
+/* ================= TABLE ================= */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-bottom:30px;
+
+}
+
+thead{
+
+    background:#F5A623;
+
+    color:#ffffff;
+
+}
+
+th,
+td{
+
+    border:1px solid #dddddd;
+
+    padding:15px;
+
+    text-align:center;
+
+}
+
+tbody tr:nth-child(even){
+
+    background:#f9f9f9;
+
+}
+
+tbody tr:hover{
+
+    background:#FFF5DC;
+
+}
+
+/* ================= BUTTONS ================= */
+
+.edit-btn{
+
+    background:#28A745;
+
+    color:#ffffff;
+
+    border:none;
+
+    border-radius:8px;
+
+    padding:8px 15px;
+
+    margin-right:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.edit-btn:hover{
+
+    background:#218838;
+
+}
+
+.delete-btn{
+
+    background:#DC3545;
+
+    color:#ffffff;
+
+    border:none;
+
+    border-radius:8px;
+
+    padding:8px 15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.delete-btn:hover{
+
+    background:#C82333;
+
+}
+
+/* ================= DASHBOARD BUTTON ================= */
+
+.dashboard-btn{
+
+    display:block;
+
+    margin:auto;
+
+    padding:12px 25px;
+
+    background:#F5A623;
+
+    color:#ffffff;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.dashboard-btn:hover{
+
+    background:#D98B00;
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .viewattendance-container{
+
+        padding:20px;
+
+    }
+
+    .viewattendance-card{
+
+        overflow-x:auto;
+
+    }
+
+    table{
+
+        min-width:900px;
+
+    }
+
+}

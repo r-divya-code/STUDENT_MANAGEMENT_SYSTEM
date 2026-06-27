@@ -1,0 +1,244 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+/* ================= CONTAINER ================= */
+
+.dashboard-container{
+
+    min-height:100vh;
+
+    background:linear-gradient(135deg,#FFF8E8,#FFE3A3);
+
+    padding:30px;
+
+}
+
+/* ================= HEADER ================= */
+
+.dashboard-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#ffffff;
+
+    padding:20px 30px;
+
+    border-radius:15px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+    margin-bottom:30px;
+
+}
+
+.dashboard-header h1{
+
+    color:#F5A623;
+
+    font-size:30px;
+
+    font-weight:700;
+
+}
+
+/* ================= LOGOUT BUTTON ================= */
+
+.logout-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#dc3545;
+
+    color:#fff;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.logout-btn:hover{
+
+    background:#b52a37;
+
+    transform:translateY(-2px);
+
+}
+
+/* ================= WELCOME ================= */
+
+.welcome-section{
+
+    background:#ffffff;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.10);
+
+}
+
+.welcome-section h2{
+
+    color:#F5A623;
+
+    font-size:30px;
+
+    margin-bottom:10px;
+
+}
+
+.welcome-section p{
+
+    color:#666;
+
+    font-size:18px;
+
+}
+
+/* ================= GRID ================= */
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:25px;
+
+}
+
+/* ================= CARD ================= */
+
+.dashboard-card{
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 15px 35px rgba(245,166,35,.30);
+
+}
+
+/* ================= ICON ================= */
+
+.card-icon{
+
+    font-size:65px;
+
+    color:#F5A623;
+
+    margin-bottom:20px;
+
+}
+
+/* ================= CARD TITLE ================= */
+
+.dashboard-card h3{
+
+    font-size:24px;
+
+    color:#222;
+
+    margin-bottom:12px;
+
+}
+
+/* ================= CARD TEXT ================= */
+
+.dashboard-card p{
+
+    color:#777;
+
+    font-size:16px;
+
+    line-height:1.5;
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+.dashboard-header{
+
+    flex-direction:column;
+
+    gap:20px;
+
+    text-align:center;
+
+}
+
+.dashboard-header h1{
+
+    font-size:24px;
+
+}
+
+.logout-btn{
+
+    width:100%;
+
+    justify-content:center;
+
+}
+
+.dashboard-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.welcome-section h2{
+
+    font-size:24px;
+
+}
+
+}

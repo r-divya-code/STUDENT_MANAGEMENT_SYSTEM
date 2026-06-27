@@ -1,0 +1,169 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ================= CONTAINER ================= */
+
+.report-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff8e8, #ffe3a3);
+  padding: 40px;
+}
+
+/* ================= CARD ================= */
+
+.report-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.report-card h1 {
+  text-align: center;
+  color: #f5a623;
+  margin-bottom: 30px;
+  font-size: 32px;
+}
+
+/* ================= NO DATA ================= */
+
+.no-data {
+  text-align: center;
+  color: #777;
+  font-size: 18px;
+  margin: 30px 0;
+}
+
+/* ================= TABLE ================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+}
+
+thead {
+  background: #f5a623;
+  color: white;
+}
+
+th,
+td {
+  border: 1px solid #dddddd;
+  padding: 15px;
+  text-align: center;
+}
+
+tbody tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+tbody tr:hover {
+  background: #fff5dc;
+}
+
+/* ================= BUTTON GROUP ================= */
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* ================= PRINT BUTTON ================= */
+
+.print-btn {
+  background: #28a745;
+  color: white;
+
+  border: none;
+  border-radius: 12px;
+
+  padding: 12px 25px;
+
+  cursor: pointer;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.print-btn:hover {
+  background: #218838;
+}
+
+/* ================= BACK BUTTON ================= */
+
+.back-btn {
+  background: #f5a623;
+  color: white;
+
+  border: none;
+  border-radius: 12px;
+
+  padding: 12px 25px;
+
+  cursor: pointer;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #d98b00;
+}
+
+/* ================= PRINT VIEW ================= */
+
+@media print {
+
+  body {
+    background: white;
+  }
+
+  .button-group {
+    display: none;
+  }
+
+  .report-card {
+    box-shadow: none;
+    border: none;
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+  .report-container {
+    padding: 20px;
+  }
+
+  .report-card {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 900px;
+  }
+
+  .button-group {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .print-btn,
+  .back-btn {
+    width: 220px;
+  }
+}

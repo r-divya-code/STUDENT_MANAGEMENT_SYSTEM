@@ -1,0 +1,146 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ================= CONTAINER ================= */
+
+.marks-container {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px;
+
+  background: linear-gradient(135deg, #fff8e8, #ffe3a3);
+}
+
+/* ================= CARD ================= */
+
+.marks-card {
+  width: 520px;
+
+  background: #ffffff;
+
+  border-radius: 20px;
+
+  padding: 40px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.marks-card h1 {
+  text-align: center;
+
+  color: #f5a623;
+
+  margin-bottom: 30px;
+
+  font-size: 32px;
+}
+
+/* ================= FORM ================= */
+
+.marks-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= INPUTS ================= */
+
+.marks-card input {
+  width: 100%;
+
+  height: 55px;
+
+  margin-bottom: 18px;
+
+  border: 1px solid #dddddd;
+
+  border-radius: 12px;
+
+  padding: 0 15px;
+
+  font-size: 16px;
+
+  outline: none;
+
+  transition: 0.3s;
+}
+
+.marks-card input:focus {
+  border-color: #f5a623;
+
+  box-shadow: 0 0 8px rgba(245, 166, 35, 0.3);
+}
+
+/* ================= READ ONLY ================= */
+
+.marks-card input[readonly] {
+  background: #f7f7f7;
+
+  color: #444;
+
+  font-weight: 600;
+}
+
+/* ================= BUTTON ================= */
+
+.marks-card button {
+  width: 100%;
+
+  height: 55px;
+
+  margin-top: 10px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: linear-gradient(to right, #f7c14d, #f5a623);
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.marks-card button:hover {
+  transform: translateY(-2px);
+}
+
+/* ================= BACK BUTTON ================= */
+
+.back-btn {
+  background: #555 !important;
+}
+
+.back-btn:hover {
+  background: #333 !important;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 600px) {
+  .marks-card {
+    width: 100%;
+
+    padding: 30px 20px;
+  }
+
+  .marks-card h1 {
+    font-size: 26px;
+  }
+}
