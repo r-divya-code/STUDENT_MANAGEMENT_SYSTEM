@@ -1,19 +1,18 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
-  Parent,
+  type Parent,
   getParents,
   deleteParent,
-} from "../../services/parentServices";
+} from "../../services/parentService";
 
 import "./viewparents.css";
 
-const ViewParents: React.FC = () => {
+const ViewParents = () => {
   const navigate = useNavigate();
 
   const [parents, setParents] = useState<Parent[]>([]);
-
   useEffect(() => {
     loadParents();
   }, []);
@@ -61,6 +60,8 @@ const ViewParents: React.FC = () => {
 
               <tr>
 
+                <th>Photo</th>
+
                 <th>Parent Name</th>
 
                 <th>Parent ID</th>
@@ -74,6 +75,10 @@ const ViewParents: React.FC = () => {
                 <th>Email</th>
 
                 <th>Phone</th>
+
+                <th>Alt Phone</th>
+
+                <th>DOB</th>
 
                 <th>Address</th>
 
@@ -89,6 +94,14 @@ const ViewParents: React.FC = () => {
 
                 <tr key={parent.id}>
 
+                  <td>
+                    {parent.photo ? (
+                      <img src={parent.photo} alt="p" className="parent-thumb" />
+                    ) : (
+                      "-"
+                    )}
+                  </td>
+
                   <td>{parent.parentName}</td>
 
                   <td>{parent.parentId}</td>
@@ -103,8 +116,11 @@ const ViewParents: React.FC = () => {
 
                   <td>{parent.phone}</td>
 
-                  <td>{parent.address}</td>
+                  <td>{parent.altPhone ?? "-"}</td>
 
+                  <td>{parent.dob ?? "-"}</td>
+
+                  <td>{parent.address}</td>
                   <td>
 
                     <button

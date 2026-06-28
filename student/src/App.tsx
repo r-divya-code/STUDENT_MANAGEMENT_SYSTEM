@@ -7,13 +7,13 @@ import Register from "./pages/authentication/register";
 
 // ================= Dashboard =================
 
-import Dashboard from "./pages/dashboard/Dashboard";
-import SuperAdminDashboard from "./pages/dashboard/SuperAdminDashboard";
-import AdminDashboard from "./pages/dashboard/AdminDashboard";
-import HODDashboard from "./pages/dashboard/HODDashboard";
-import TeacherDashboard from "./pages/dashboard/TeacherDashboard";
-import StudentDashboard from "./pages/dashboard/StudentDashboard";
-import ParentDashboard from "./pages/dashboard/ParentDashboard";
+import Dashboard from "./dashboard/Dashboard";
+import SuperAdminDashboard from "./dashboard/SuperAdminDashboard";
+import AdminDashboard from "./dashboard/AdminDashboard";
+import HODDashboard from "./dashboard/HODDashboard";
+import TeacherDashboard from "./dashboard/TeacherDashboard";
+import StudentDashboard from "./dashboard/StudentDashboard";
+import ParentDashboard from "./dashboard/ParentDashboard";
 
 // ================= Student =================
 
@@ -27,13 +27,12 @@ import AddFaculty from "./pages/faculty/addfaculty";
 import ViewFaculty from "./pages/faculty/viewfaculty";
 import EditFaculty from "./pages/faculty/editfaculty";
 
-// ================= Parent =================
+// ============== Parent ==============
 
 import AddParent from "./pages/parents/addparent";
 import ViewParent from "./pages/parents/viewparent";
 import EditParent from "./pages/parents/editparent";
-
-// ================= Attendance =================
+// ============== Attendance ==============
 
 import MarkAttendance from "./pages/attendance/markattendance";
 import ViewAttendance from "./pages/attendance/viewattendance";
@@ -61,7 +60,6 @@ import Charts from "./pages/analytics/charts";
 function App() {
   return (
     <BrowserRouter>
-
       <Routes>
 
         {/* ================= Authentication ================= */}
@@ -99,73 +97,30 @@ function App() {
 
         {/* ================= Attendance ================= */}
 
-        <Route
-          path="/mark-attendance"
-          element={<MarkAttendance />}
-        />
-
-        <Route
-          path="/view-attendance"
-          element={<ViewAttendance />}
-        />
-
-        <Route
-          path="/edit-attendance/:id"
-          element={<EditAttendance />}
-        />
+        <Route path="/mark-attendance" element={<MarkAttendance />} />
+        <Route path="/view-attendance" element={<ViewAttendance />} />
+        <Route path="/edit-attendance/:id" element={<EditAttendance />} />
 
         {/* ================= Marks ================= */}
 
         <Route path="/add-marks" element={<AddMarks />} />
-
         <Route path="/view-marks" element={<ViewMarks />} />
-
-        <Route
-          path="/edit-marks/:id"
-          element={<EditMarks />}
-        />
+        <Route path="/edit-marks/:id" element={<EditMarks />} />
 
         {/* ================= Reports ================= */}
 
-        <Route
-          path="/student-report"
-          element={<StudentReport />}
-        />
-
-        <Route
-          path="/faculty-report"
-          element={<FacultyReport />}
-        />
-
-        <Route
-          path="/attendance-report"
-          element={<AttendanceReport />}
-        />
-
-        <Route
-          path="/marks-report"
-          element={<MarksReport />}
-        />
+        <Route path="/student-report" element={<StudentReport />} />
+        <Route path="/faculty-report" element={<FacultyReport />} />
+        <Route path="/attendance-report" element={<AttendanceReport />} />
+        <Route path="/marks-report" element={<MarksReport />} />
 
         {/* ================= Analytics ================= */}
 
-        <Route
-          path="/analytics"
-          element={<DashboardAnalytics />}
-        />
-
-        <Route
-          path="/statistics"
-          element={<Statistics />}
-        />
-
-        <Route
-          path="/charts"
-          element={<Charts />}
-        />
+        <Route path="/analytics" element={<DashboardAnalytics />} />
+        <Route path="/statistics" element={<Statistics />} />
+        <Route path="/charts" element={<Charts />} />
 
       </Routes>
-
     </BrowserRouter>
   );
 }

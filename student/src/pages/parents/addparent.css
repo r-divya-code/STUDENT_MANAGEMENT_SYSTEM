@@ -45,6 +45,38 @@
   box-shadow: 0 0 0 4px rgba(79, 128, 255, 0.1);
 }
 
+.photo-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.photo-preview {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.two-columns {
+  display: flex;
+  gap: 12px;
+}
+
+.two-columns input {
+  flex: 1;
+}
+
+.addparent-card textarea{
+  width:100%;
+  min-height:80px;
+  border:1px solid #d7dae2;
+  border-radius:8px;
+  padding:10px;
+  resize:vertical;
+}
+
 .addparent-card button {
   width: 100%;
   padding: 14px 16px;

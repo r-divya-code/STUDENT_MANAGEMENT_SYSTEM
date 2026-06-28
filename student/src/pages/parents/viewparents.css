@@ -60,6 +60,13 @@ td {
   text-align: center;
 }
 
+.parent-thumb{
+  width:48px;
+  height:48px;
+  object-fit:cover;
+  border-radius:6px;
+}
+
 tbody tr:nth-child(even) {
   background: #f9f9f9;
 }

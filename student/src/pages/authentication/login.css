@@ -27,6 +27,18 @@ body {
   text-align: center;
 }
 
+.login-image-wrapper {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.login-image {
+  width: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  display: block;
+}
+
 .logo {
   color: #f5b223;
   margin-bottom: 20px;

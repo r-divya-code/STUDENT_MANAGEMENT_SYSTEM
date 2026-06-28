@@ -5,12 +5,17 @@ import "./markattendance.css";
 
 const MarkAttendance: React.FC = () => {
   const navigate = useNavigate();
+  const currentDate = new Date();
+  const currentYear = String(currentDate.getFullYear());
+  const currentMonth = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][currentDate.getMonth()];
 
   const [attendance, setAttendance] = useState({
     studentName: "",
     rollNo: "",
     department: "",
-    date: "",
+    month: currentMonth,
+    year: currentYear,
+    date: `${currentYear}-${String(currentDate.getMonth() + 1).padStart(2, "0")}`,
     status: "Present",
   });
 
@@ -19,9 +24,18 @@ const MarkAttendance: React.FC = () => {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
-    setAttendance({
-      ...attendance,
-      [e.target.name]: e.target.value,
+    const { name, value } = e.target;
+
+    setAttendance((prev) => {
+      const updatedAttendance = { ...prev, [name]: value };
+
+      if (name === "month" || name === "year") {
+        const monthIndex = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].indexOf(updatedAttendance.month);
+        const selectedMonth = monthIndex >= 0 ? monthIndex + 1 : 1;
+        updatedAttendance.date = `${updatedAttendance.year}-${String(selectedMonth).padStart(2, "0")}`;
+      }
+
+      return updatedAttendance;
     });
   };
 
@@ -45,6 +59,8 @@ const MarkAttendance: React.FC = () => {
       studentName: attendance.studentName,
       rollNo: attendance.rollNo,
       department: attendance.department,
+      month: attendance.month,
+      year: attendance.year,
       date: attendance.date,
       status: attendance.status,
     });
@@ -86,12 +102,34 @@ const MarkAttendance: React.FC = () => {
             onChange={handleChange}
           />
 
-          <input
-            type="date"
-            name="date"
-            value={attendance.date}
-            onChange={handleChange}
-          />
+          <select name="month" value={attendance.month} onChange={handleChange}>
+            {[
+              "January",
+              "February",
+              "March",
+              "April",
+              "May",
+              "June",
+              "July",
+              "August",
+              "September",
+              "October",
+              "November",
+              "December",
+            ].map((month) => (
+              <option key={month} value={month}>
+                {month}
+              </option>
+            ))}
+          </select>
+
+          <select name="year" value={attendance.year} onChange={handleChange}>
+            {[2025, 2026, 2027, 2028].map((year) => (
+              <option key={year} value={year}>
+                {year}
+              </option>
+            ))}
+          </select>
 
           <select
             name="status"

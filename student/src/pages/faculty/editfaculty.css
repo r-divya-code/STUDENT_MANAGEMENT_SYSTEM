@@ -1,167 +1,140 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+/* ===========================================
+   Edit Faculty Page
+=========================================== */
 
-import {
-  Faculty,
-  getFacultyById,
-  updateFaculty,
-} from "../../services/facultyService";
+.editfaculty-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e3f2fd, #ffffff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
 
-import "./editfaculty.css";
+/* ===========================================
+   Card
+=========================================== */
 
-const EditFaculty: React.FC = () => {
-  const navigate = useNavigate();
-  const { id } = useParams();
+.editfaculty-card {
+  width: 100%;
+  max-width: 700px;
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 35px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
 
-  const [faculty, setFaculty] = useState<Faculty>({
-    id: 0,
-    name: "",
-    facultyId: "",
-    department: "",
-    designation: "",
-    qualification: "",
-    email: "",
-    phone: "",
-  });
+/* ===========================================
+   Heading
+=========================================== */
 
-  // ================= Load Faculty =================
+.editfaculty-card h1 {
+  text-align: center;
+  color: #1565c0;
+  margin-bottom: 25px;
+}
 
-  useEffect(() => {
-    if (id) {
-      const existingFaculty = getFacultyById(Number(id));
+/* ===========================================
+   Form
+=========================================== */
 
-      if (existingFaculty) {
-        setFaculty(existingFaculty);
-      } else {
-        alert("Faculty not found.");
-        navigate("/view-faculty");
-      }
-    }
-  }, [id, navigate]);
+.editfaculty-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
 
-  // ================= Handle Change =================
+/* ===========================================
+   Inputs & Select
+=========================================== */
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setFaculty({
-      ...faculty,
-      [e.target.name]: e.target.value,
-    });
-  };
+.editfaculty-card input,
+.editfaculty-card select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bdbdbd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
 
-  // ================= Update Faculty =================
+.editfaculty-card input:focus,
+.editfaculty-card select:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 6px rgba(25, 118, 210, 0.3);
+}
 
-  const handleUpdate = (
-    e: React.FormEvent<HTMLFormElement>
-  ) => {
-    e.preventDefault();
+/* ===========================================
+   Button Group
+=========================================== */
 
-    if (
-      !faculty.name ||
-      !faculty.facultyId ||
-      !faculty.department ||
-      !faculty.designation ||
-      !faculty.qualification ||
-      !faculty.email ||
-      !faculty.phone
-    ) {
-      alert("Please fill all the fields.");
-      return;
-    }
+.button-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
 
-    updateFaculty(faculty);
+/* ===========================================
+   Update Button
+=========================================== */
 
-    alert("Faculty Updated Successfully!");
+.update-btn {
+  flex: 1;
+  padding: 12px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
 
-    navigate("/view-faculty");
-  };
+.update-btn:hover {
+  background: #0d47a1;
+}
 
-  return (
-    <div className="editfaculty-container">
+/* ===========================================
+   Back Button
+=========================================== */
 
-      <div className="editfaculty-card">
+.back-btn {
+  flex: 1;
+  padding: 12px;
+  background: #616161;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
 
-        <h1>Edit Faculty</h1>
+.back-btn:hover {
+  background: #424242;
+}
 
-        <form onSubmit={handleUpdate}>
+/* ===========================================
+   Responsive Design
+=========================================== */
 
-          <input
-            type="text"
-            name="name"
-            placeholder="Faculty Name"
-            value={faculty.name}
-            onChange={handleChange}
-          />
+@media (max-width: 768px) {
 
-          <input
-            type="text"
-            name="facultyId"
-            placeholder="Faculty ID"
-            value={faculty.facultyId}
-            onChange={handleChange}
-          />
+  .editfaculty-card {
+    padding: 20px;
+  }
 
-          <input
-            type="text"
-            name="department"
-            placeholder="Department"
-            value={faculty.department}
-            onChange={handleChange}
-          />
+  .button-group {
+    flex-direction: column;
+  }
 
-          <input
-            type="text"
-            name="designation"
-            placeholder="Designation"
-            value={faculty.designation}
-            onChange={handleChange}
-          />
+  .update-btn,
+  .back-btn {
+    width: 100%;
+  }
 
-          <input
-            type="text"
-            name="qualification"
-            placeholder="Qualification"
-            value={faculty.qualification}
-            onChange={handleChange}
-          />
-
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            value={faculty.email}
-            onChange={handleChange}
-          />
-
-          <input
-            type="text"
-            name="phone"
-            placeholder="Phone Number"
-            value={faculty.phone}
-            onChange={handleChange}
-          />
-
-          <button
-            type="submit"
-          >
-            Update Faculty
-          </button>
-
-          <button
-            type="button"
-            className="back-btn"
-            onClick={() => navigate("/view-faculty")}
-          >
-            Back
-          </button>
-
-        </form>
-
-      </div>
-
-    </div>
-  );
-};
-
-export default EditFaculty;
+}

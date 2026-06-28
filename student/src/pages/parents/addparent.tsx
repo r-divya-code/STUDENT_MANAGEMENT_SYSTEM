@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  Parent,
+  type Parent,
   addParent,
 } from "../../services/parentService";
 import "./addparent.css";
@@ -9,7 +9,7 @@ import "./addparent.css";
 const AddParent: React.FC = () => {
   const navigate = useNavigate();
 
-  const [parent, setParent] = useState({
+  const [parent, setParent] = useState<Omit<Parent, "id">>({
     parentName: "",
     parentId: "",
     studentName: "",
@@ -18,17 +18,28 @@ const AddParent: React.FC = () => {
     email: "",
     phone: "",
     address: "",
+    photo: undefined,
+    dob: undefined,
+    altPhone: undefined,
   });
 
   // ================= Handle Input =================
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
   ) => {
-    setParent({
-      ...parent,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+    setParent({ ...parent, [name]: value } as unknown as Omit<Parent, "id">);
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => setParent((p) => ({ ...p, photo: String(reader.result) } as Omit<Parent, "id">));
+    reader.readAsDataURL(file);
   };
 
   // ================= Handle Submit =================
@@ -37,23 +48,30 @@ const AddParent: React.FC = () => {
     e.preventDefault();
 
     if (
-      !parent.parentName ||
-      !parent.parentId ||
-      !parent.studentName ||
-      !parent.relationship ||
-      !parent.occupation ||
-      !parent.email ||
-      !parent.phone ||
-      !parent.address
+      !parent.parentName.trim() ||
+      !parent.parentId.trim() ||
+      !parent.studentName.trim() ||
+      !parent.relationship.trim() ||
+      !parent.occupation.trim() ||
+      !parent.email.trim() ||
+      !parent.phone.trim() ||
+      !parent.address.trim()
     ) {
       alert("Please fill all the fields.");
       return;
     }
 
-    addParent({
-      id: Date.now(),
-      ...parent,
-    });
+    if (!/\S+@\S+\.\S+/.test(parent.email)) {
+      alert("Please enter a valid email.");
+      return;
+    }
+
+    if (!/^[0-9]{10}$/.test(parent.phone)) {
+      alert("Phone must be 10 digits.");
+      return;
+    }
+
+    addParent({ ...parent, id: Date.now() });
 
     alert("Parent Added Successfully!");
 
@@ -100,13 +118,13 @@ const AddParent: React.FC = () => {
             onChange={handleChange}
           />
 
-          <input
-            type="text"
-            name="occupation"
-            placeholder="Occupation"
-            value={parent.occupation}
-            onChange={handleChange}
-          />
+          <input type="text" name="occupation" placeholder="Occupation" value={parent.occupation} onChange={handleChange} />
+
+          <div className="photo-group">
+            <label>Photo (optional)</label>
+            <input type="file" accept="image/*" onChange={handleFileChange} />
+            {parent.photo && <img src={parent.photo} alt="preview" className="photo-preview" />}
+          </div>
 
           <input
             type="email"
@@ -116,21 +134,14 @@ const AddParent: React.FC = () => {
             onChange={handleChange}
           />
 
-          <input
-            type="text"
-            name="phone"
-            placeholder="Phone Number"
-            value={parent.phone}
-            onChange={handleChange}
-          />
+          <div className="two-columns">
+            <input type="tel" name="phone" placeholder="Phone Number" value={parent.phone} onChange={handleChange} />
+            <input type="tel" name="altPhone" placeholder="Alternate Phone (optional)" value={parent.altPhone ?? ""} onChange={handleChange} />
+          </div>
 
-          <input
-            type="text"
-            name="address"
-            placeholder="Address"
-            value={parent.address}
-            onChange={handleChange}
-          />
+          <input type="date" name="dob" value={parent.dob ?? ""} onChange={handleChange} />
+
+          <textarea name="address" placeholder="Address" value={parent.address} onChange={handleChange} />
 
           <button type="submit">
             Add Parent

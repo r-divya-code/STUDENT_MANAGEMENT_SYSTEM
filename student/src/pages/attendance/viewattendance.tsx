@@ -1,15 +1,15 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
-  Attendance,
+  type Attendance,
   getAttendance,
   deleteAttendance,
 } from "../../services/attendanceService";
 
 import "./viewattendance.css";
 
-const ViewAttendance: React.FC = () => {
+const ViewAttendance = () => {
   const navigate = useNavigate();
 
   const [attendance, setAttendance] = useState<Attendance[]>([]);
@@ -67,7 +67,9 @@ const ViewAttendance: React.FC = () => {
 
                 <th>Department</th>
 
-                <th>Date</th>
+                <th>Month</th>
+
+                <th>Year</th>
 
                 <th>Status</th>
 
@@ -89,7 +91,9 @@ const ViewAttendance: React.FC = () => {
 
                   <td>{record.department}</td>
 
-                  <td>{record.date}</td>
+                  <td>{record.month}</td>
+
+                  <td>{record.year}</td>
 
                   <td>{record.status}</td>
 

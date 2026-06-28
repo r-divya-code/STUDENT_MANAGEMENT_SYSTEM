@@ -94,6 +94,40 @@
 
 }
 
+.photo-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.photo-preview {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.two-columns {
+    display: flex;
+    gap: 12px;
+}
+
+.two-columns input {
+    flex: 1;
+}
+
+.editparent-card textarea{
+    width:100%;
+    min-height:80px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    padding:12px;
+    font-size:15px;
+    resize:vertical;
+}
+
 /* ================= BUTTON ================= */
 
 .editparent-card button{

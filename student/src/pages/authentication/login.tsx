@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+
 import {
   FaGraduationCap,
   FaEnvelope,
@@ -7,97 +8,213 @@ import {
   FaEye,
   FaEyeSlash,
 } from "react-icons/fa";
+
+import loginImage from "../../assets/loginImage.png";
+
+import {
+  authenticateUser,
+  getDashboardRoute,
+  seedUsers,
+} from "../../services/authService";
+
 import "./login.css";
 
 const Login: React.FC = () => {
-  // ---------------- Login ----------------
+
+  // ===============================
+  // State Variables
+  // ===============================
+
   const [email, setEmail] = useState("");
+
   const [password, setPassword] = useState("");
 
-  // ---------------- Show Password ----------------
-  const [showPassword, setShowPassword] = useState(false);
+  const [showPassword, setShowPassword] =
+    useState(false);
 
-  // ---------------- Navigation ----------------
   const navigate = useNavigate();
 
-  // ---------------- Login Function ----------------
-  const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
+  // ===============================
+  // Login Function
+  // ===============================
+
+  const handleLogin = (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
+
     e.preventDefault();
 
-    if (!email || !password) {
-      alert("Please enter Email and Password");
+    seedUsers();
+
+    if (!email.trim()) {
+
+      alert("Please enter Email.");
+
       return;
+
     }
 
-    alert("Login Successful!");
-    navigate("/dashboard");
+    if (!password.trim()) {
+
+      alert("Please enter Password.");
+
+      return;
+
+    }
+
+    const user = authenticateUser(
+      email,
+      password
+    );
+
+    if (!user) {
+
+      alert(
+        "Invalid Email or Password."
+      );
+
+      return;
+
+    }
+
+    localStorage.setItem(
+      "loggedInUser",
+      JSON.stringify(user)
+    );
+
+    alert(
+      `Login Successful!\n\nWelcome ${user.name}`
+    );
+
+    navigate(
+      getDashboardRoute(user.role)
+    );
+
   };
 
-  return (
+    return (
+
     <div className="login-container">
+
       <div className="login-card">
 
-        {/* Logo */}
-        <div className="logo">
-          <FaGraduationCap size={90} color="#f7b731" />
+        {/* ================= Login Image ================= */}
+
+        <div className="login-image-wrapper">
+
+          <img
+            src={loginImage}
+            alt="Student Management System"
+            className="login-image"
+          />
+
         </div>
 
-        <h1>Student Login</h1>
+        {/* ================= Logo ================= */}
+
+        <div className="logo">
+
+          <FaGraduationCap
+            size={90}
+            color="#f7b731"
+          />
+
+        </div>
+
+        {/* ================= Heading ================= */}
+
+        <h1>
+
+          Student Login
+
+        </h1>
 
         <p className="subtitle">
+
           Student Management System
+
         </p>
+
+        {/* ================= Login Form ================= */}
 
         <form onSubmit={handleLogin}>
 
-          {/* Email */}
+          {/* ================= Email ================= */}
 
           <div className="input-group">
 
             <span className="icon">
+
               <FaEnvelope />
+
             </span>
 
             <input
               type="email"
-              placeholder="Edu Email ID"
+              placeholder="Enter Email Address"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) =>
+                setEmail(e.target.value)
+              }
+              required
             />
 
           </div>
 
-          {/* Password */}
+          {/* ================= Password ================= */}
 
           <div className="input-group">
 
             <span className="icon">
+
               <FaLock />
+
             </span>
 
             <input
-              type={showPassword ? "text" : "password"}
-              placeholder="Password"
+              type={
+                showPassword
+                  ? "text"
+                  : "password"
+              }
+              placeholder="Enter Password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) =>
+                setPassword(e.target.value)
+              }
+              required
             />
 
             <span
               className="eye-icon"
-              onClick={() => setShowPassword(!showPassword)}
+              onClick={() =>
+                setShowPassword(
+                  !showPassword
+                )
+              }
             >
-              {showPassword ? <FaEyeSlash /> : <FaEye />}
+
+              {showPassword
+                ? <FaEyeSlash />
+                : <FaEye />}
+
             </span>
 
           </div>
 
-          {/* Forgot Password */}
+          {/* ================= Forgot Password ================= */}
 
           <div className="forgot">
-            <a href="#">Forgot Password?</a>
+
+            <a href="#">
+
+              Forgot Password?
+
+            </a>
+
           </div>
 
-          {/* Login Button */}
+                     {/* ================= Login Button ================= */}
 
           <button
             type="submit"
@@ -108,18 +225,26 @@ const Login: React.FC = () => {
 
         </form>
 
-        {/* Register Link */}
+        {/* ================= Register Link ================= */}
 
         <div className="bottom-text">
+
           Don't have an account?{" "}
+
           <Link to="/register">
+
             Register
+
           </Link>
+
         </div>
 
       </div>
+
     </div>
+
   );
+
 };
 
 export default Login;

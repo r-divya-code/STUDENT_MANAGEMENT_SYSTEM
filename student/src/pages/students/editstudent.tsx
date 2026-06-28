@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import {
+import type {
   Student,
+} from "../../services/studentService";
+import {
   getStudentById,
   updateStudent,
 } from "../../services/studentService";
@@ -45,17 +47,15 @@ const EditStudent: React.FC = () => {
     });
   };
 
-  const handleUpdate = (e: React.FormEvent) => {
+  function handleUpdate(e: React.FormEvent): void {
     e.preventDefault();
 
-    if (
-      !student.name ||
+    if (!student.name ||
       !student.rollNo ||
       !student.department ||
       !student.year ||
       !student.email ||
-      !student.phone
-    ) {
+      !student.phone) {
       alert("Please fill all the fields.");
       return;
     }
@@ -65,7 +65,7 @@ const EditStudent: React.FC = () => {
     alert("Student Updated Successfully!");
 
     navigate("/view-students");
-  };
+  }
 
   return (
     <div className="edit-container">

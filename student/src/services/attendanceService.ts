@@ -1,108 +1,81 @@
-// ===============================
-// Attendance Interface
-// ===============================
+import { getStudents } from "./studentService";
 
 export interface Attendance {
   id: number;
   studentName: string;
   rollNo: string;
   department: string;
+  month: string;
+  year: string;
   date: string;
   status: string;
 }
 
-// ===============================
-// Local Storage Key
-// ===============================
-
 const STORAGE_KEY = "attendance";
-
-// ===============================
-// Get All Attendance
-// ===============================
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 export const getAttendance = (): Attendance[] => {
-  const attendance = localStorage.getItem(STORAGE_KEY);
+  const storedAttendance = localStorage.getItem(STORAGE_KEY);
 
-  if (attendance) {
-    return JSON.parse(attendance);
+  if (!storedAttendance) {
+    return [];
   }
 
-  return [];
+  try {
+    return JSON.parse(storedAttendance) as Attendance[];
+  } catch {
+    return [];
+  }
 };
 
-// ===============================
-// Add Attendance
-// ===============================
-
-export const addAttendance = (
-  record: Attendance
-): void => {
-
+export const addAttendance = (record: Attendance): void => {
   const attendance = getAttendance();
-
   attendance.push(record);
-
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(attendance)
-  );
-
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(attendance));
 };
 
-// ===============================
-// Get Attendance By ID
-// ===============================
-
-export const getAttendanceById = (
-  id: number
-): Attendance | undefined => {
-
-  const attendance = getAttendance();
-
-  return attendance.find(
-    (record) => record.id === id
-  );
-
+export const getAttendanceById = (id: number): Attendance | undefined => {
+  return getAttendance().find((record) => record.id === id);
 };
 
-// ===============================
-// Update Attendance
-// ===============================
-
-export const updateAttendance = (
-  updatedRecord: Attendance
-): void => {
-
-  const attendance = getAttendance().map(
-    (record) =>
-      record.id === updatedRecord.id
-        ? updatedRecord
-        : record
+export const updateAttendance = (updatedRecord: Attendance): void => {
+  const attendance = getAttendance().map((record) =>
+    record.id === updatedRecord.id ? updatedRecord : record
   );
 
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(attendance)
-  );
-
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(attendance));
 };
 
-// ===============================
-// Delete Attendance
-// ===============================
+export const deleteAttendance = (id: number): void => {
+  const attendance = getAttendance().filter((record) => record.id !== id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(attendance));
+};
 
-export const deleteAttendance = (
-  id: number
-): void => {
+export const seedAttendance = (): void => {
+  const existing = getAttendance();
 
-  const attendance = getAttendance().filter(
-    (record) => record.id !== id
-  );
+  if (existing.length > 0) {
+    return;
+  }
 
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(attendance)
-  );
+  const students = getStudents();
+  const statuses: Array<"Present" | "Absent" | "Leave"> = ["Present", "Absent", "Leave"];
+  const seedData: Attendance[] = [];
 
+  students.slice(0, 100).forEach((student, studentIndex) => {
+    MONTHS.forEach((month, monthIndex) => {
+      seedData.push({
+        id: seedData.length + 1,
+        studentName: student.name,
+        rollNo: student.rollNo,
+        department: student.department,
+        month,
+        year: "2026",
+        date: `2026-${String(monthIndex + 1).padStart(2, "0")}`,
+        status: statuses[(studentIndex + monthIndex) % statuses.length],
+      });
+    });
+  });
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(seedData));
 };

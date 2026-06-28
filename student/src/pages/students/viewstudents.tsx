@@ -1,11 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import {
-  Student,
-  getStudents,
-  deleteStudent,
-} from "../../services/studentService";
+import type { Student } from "../../services/studentService";
+import { getStudents, deleteStudent } from "../../services/studentService";
 
 import "./ViewStudents.css";
 

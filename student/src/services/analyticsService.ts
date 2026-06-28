@@ -13,7 +13,8 @@ import { getMarks } from "./marksService";
 // ===============================
 
 export const getTotalStudents = (): number => {
-  return getStudents().length;
+  const students = getStudents();
+  return students ? students.length : 0;
 };
 
 // ===============================
@@ -21,7 +22,8 @@ export const getTotalStudents = (): number => {
 // ===============================
 
 export const getTotalFaculty = (): number => {
-  return getFaculty().length;
+  const faculty = getFaculty();
+  return faculty ? faculty.length : 0;
 };
 
 // ===============================
@@ -29,7 +31,8 @@ export const getTotalFaculty = (): number => {
 // ===============================
 
 export const getTotalParents = (): number => {
-  return getParents().length;
+  const parents = getParents();
+  return parents ? parents.length : 0;
 };
 
 // ===============================
@@ -37,7 +40,8 @@ export const getTotalParents = (): number => {
 // ===============================
 
 export const getTotalAttendance = (): number => {
-  return getAttendance().length;
+  const attendance = getAttendance();
+  return attendance ? attendance.length : 0;
 };
 
 // ===============================
@@ -45,11 +49,12 @@ export const getTotalAttendance = (): number => {
 // ===============================
 
 export const getTotalMarks = (): number => {
-  return getMarks().length;
+  const marks = getMarks();
+  return marks ? marks.length : 0;
 };
 
 // ===============================
-// Calculate Attendance Percentage
+// Attendance Percentage
 // ===============================
 
 export const getAttendancePercentage = (): number => {
@@ -66,20 +71,19 @@ export const getAttendancePercentage = (): number => {
 };
 
 // ===============================
-// Calculate Average Marks
+// Average Marks
 // ===============================
 
 export const getAverageMarks = (): number => {
   const marks = getMarks();
 
-  if (marks.length === 0) {
+  if (!marks || marks.length === 0) {
     return 0;
   }
 
-  const total = marks.reduce(
-    (sum, mark) => sum + Number(mark.totalMarks),
-    0
-  );
+  const total = marks.reduce((sum: number, mark: any) => {
+    return sum + Number(mark.totalMarks || 0);
+  }, 0);
 
   return Number((total / marks.length).toFixed(2));
 };
@@ -103,14 +107,24 @@ export interface DashboardStatistics {
 // ===============================
 
 export const getDashboardStatistics =
-  (): DashboardStatistics => {
-    return {
-      totalStudents: getTotalStudents(),
-      totalFaculty: getTotalFaculty(),
-      totalParents: getTotalParents(),
-      totalAttendance: getTotalAttendance(),
-      totalMarks: getTotalMarks(),
-      attendancePercentage: getAttendancePercentage(),
-      averageMarks: getAverageMarks(),
-    };
+(): DashboardStatistics => {
+
+  return {
+
+    totalStudents: getTotalStudents(),
+
+    totalFaculty: getTotalFaculty(),
+
+    totalParents: getTotalParents(),
+
+    totalAttendance: getTotalAttendance(),
+
+    totalMarks: getTotalMarks(),
+
+    attendancePercentage: getAttendancePercentage(),
+
+    averageMarks: getAverageMarks(),
+
   };
+
+};

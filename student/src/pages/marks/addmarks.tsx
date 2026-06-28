@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { addMarks } from "../../services/marksService";
 import "./addmarks.css";
 
-const AddMarks: React.FC = () => {
+const AddMarks = () => {
   const navigate = useNavigate();
 
   const [marks, setMarks] = useState({
@@ -65,8 +65,10 @@ const AddMarks: React.FC = () => {
       subject: marks.subject,
       internalMarks: Number(marks.internalMarks),
       externalMarks: Number(marks.externalMarks),
-      total,
-      grade,
+      total: total,
+      grade: grade,
+      department: "",
+      totalMarks: 0
     });
 
     alert("Marks Added Successfully!");
@@ -76,13 +78,10 @@ const AddMarks: React.FC = () => {
 
   return (
     <div className="marks-container">
-
       <div className="marks-card">
-
         <h1>Add Marks</h1>
 
         <form onSubmit={handleSubmit}>
-
           <input
             type="text"
             name="studentName"
@@ -148,13 +147,11 @@ const AddMarks: React.FC = () => {
           >
             Back to Dashboard
           </button>
-
         </form>
-
       </div>
-
     </div>
   );
 };
 
 export default AddMarks;
+    

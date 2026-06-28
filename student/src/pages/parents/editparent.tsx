@@ -2,10 +2,11 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import {
-  Parent,
   getParentById,
   updateParent,
 } from "../../services/parentService";
+
+import type { Parent } from "../../services/parentService";
 
 import "./editparent.css";
 
@@ -16,14 +17,16 @@ const EditParent: React.FC = () => {
   const [parent, setParent] = useState<Parent>({
     id: 0,
     parentName: "",
-    fatherName: "",
-    motherName: "",
+    parentId: "",
     studentName: "",
-    rollNo: "",
-    department: "",
+    relationship: "",
+    occupation: "",
     email: "",
     phone: "",
     address: "",
+    photo: undefined,
+    dob: undefined,
+    altPhone: undefined,
   });
 
   // ================= Load Parent =================
@@ -44,12 +47,23 @@ const EditParent: React.FC = () => {
   // ================= Handle Input =================
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement
+    >
   ) => {
+    const { name, value } = e.target;
     setParent({
       ...parent,
-      [e.target.name]: e.target.value,
-    });
+      [name]: value,
+    } as unknown as Parent);
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => setParent((p) => ({ ...p, photo: String(reader.result) } as Parent));
+    reader.readAsDataURL(file);
   };
 
   // ================= Update Parent =================
@@ -60,17 +74,26 @@ const EditParent: React.FC = () => {
     e.preventDefault();
 
     if (
-      !parent.parentName ||
-      !parent.fatherName ||
-      !parent.motherName ||
-      !parent.studentName ||
-      !parent.rollNo ||
-      !parent.department ||
-      !parent.email ||
-      !parent.phone ||
-      !parent.address
+      !parent.parentName.trim() ||
+      !parent.parentId.trim() ||
+      !parent.studentName.trim() ||
+      !parent.relationship.trim() ||
+      !parent.occupation.trim() ||
+      !parent.email.trim() ||
+      !parent.phone.trim() ||
+      !parent.address.trim()
     ) {
       alert("Please fill all fields.");
+      return;
+    }
+
+    if (!/\S+@\S+\.\S+/.test(parent.email)) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+
+    if (!/^[0-9]{10}$/.test(parent.phone)) {
+      alert("Phone number must contain exactly 10 digits.");
       return;
     }
 
@@ -99,17 +122,9 @@ const EditParent: React.FC = () => {
 
           <input
             type="text"
-            name="fatherName"
-            placeholder="Father Name"
-            value={parent.fatherName}
-            onChange={handleChange}
-          />
-
-          <input
-            type="text"
-            name="motherName"
-            placeholder="Mother Name"
-            value={parent.motherName}
+            name="parentId"
+            placeholder="Parent ID"
+            value={parent.parentId}
             onChange={handleChange}
           />
 
@@ -123,19 +138,26 @@ const EditParent: React.FC = () => {
 
           <input
             type="text"
-            name="rollNo"
-            placeholder="Roll Number"
-            value={parent.rollNo}
+            name="relationship"
+            placeholder="Relationship"
+            value={parent.relationship}
             onChange={handleChange}
           />
 
           <input
             type="text"
-            name="department"
-            placeholder="Department"
-            value={parent.department}
+            name="occupation"
+            placeholder="Occupation"
+            value={parent.occupation}
             onChange={handleChange}
           />
+
+          {/* Photo */}
+          <div className="photo-group">
+            <label>Photo (optional)</label>
+            <input type="file" accept="image/*" onChange={handleFileChange} />
+            {parent.photo && <img src={parent.photo} alt="preview" className="photo-preview" />}
+          </div>
 
           <input
             type="email"
@@ -145,21 +167,14 @@ const EditParent: React.FC = () => {
             onChange={handleChange}
           />
 
-          <input
-            type="text"
-            name="phone"
-            placeholder="Phone Number"
-            value={parent.phone}
-            onChange={handleChange}
-          />
+          <div className="two-columns">
+            <input type="tel" name="phone" placeholder="Phone Number" value={parent.phone} onChange={handleChange} />
+            <input type="tel" name="altPhone" placeholder="Alternate Phone (optional)" value={parent.altPhone ?? ""} onChange={handleChange} />
+          </div>
 
-          <input
-            type="text"
-            name="address"
-            placeholder="Address"
-            value={parent.address}
-            onChange={handleChange}
-          />
+          <input type="date" name="dob" value={parent.dob ?? ""} onChange={handleChange} />
+
+          <textarea name="address" placeholder="Address" value={parent.address} onChange={handleChange} />
 
           <button type="submit">
             Update Parent

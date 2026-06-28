@@ -1,0 +1,187 @@
+/* =======================================================
+   Analytics Page
+======================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.analytics-container {
+    width: 100%;
+    min-height: 100vh;
+    background: #f4f6f9;
+    padding: 30px;
+}
+
+.analytics-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #1e3c72;
+    margin-bottom: 30px;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+/* =======================================================
+   Cards
+======================================================= */
+
+.analytics-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.analytics-card:hover {
+    transform: translateY(-5px);
+}
+
+.analytics-card h2 {
+    text-align: center;
+    color: #1e3c72;
+    margin-bottom: 15px;
+}
+
+.analytics-card p {
+    font-size: 18px;
+    text-align: center;
+    color: #333;
+    margin: 10px 0;
+}
+
+/* =======================================================
+   Statistics Box
+======================================================= */
+
+.analytics-box {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.analytics-box h3 {
+    color: #1565c0;
+    margin-bottom: 15px;
+}
+
+.analytics-box h1 {
+    color: #2e7d32;
+    font-size: 36px;
+}
+
+.analytics-box p {
+    color: #555;
+    margin-top: 10px;
+}
+
+/* =======================================================
+   Charts
+======================================================= */
+
+.chart-container {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.chart-title {
+    text-align: center;
+    font-size: 24px;
+    color: #1e3c72;
+    margin-bottom: 20px;
+}
+
+/* =======================================================
+   Buttons
+======================================================= */
+
+.analytics-btn {
+    background: #1e88e5;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.analytics-btn:hover {
+    background: #1565c0;
+}
+
+/* =======================================================
+   Tables
+======================================================= */
+
+.analytics-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.analytics-table th {
+    background: #1e3c72;
+    color: white;
+    padding: 12px;
+}
+
+.analytics-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.analytics-table tr:nth-child(even) {
+    background: #f8f8f8;
+}
+
+.analytics-table tr:hover {
+    background: #e3f2fd;
+}
+
+/* =======================================================
+   Responsive
+======================================================= */
+
+@media (max-width: 768px) {
+
+    .analytics-container {
+        padding: 15px;
+    }
+
+    .analytics-title {
+        font-size: 24px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-card {
+        padding: 15px;
+    }
+
+    .chart-container {
+        padding: 15px;
+    }
+
+    .analytics-box h1 {
+        font-size: 28px;
+    }
+
+}

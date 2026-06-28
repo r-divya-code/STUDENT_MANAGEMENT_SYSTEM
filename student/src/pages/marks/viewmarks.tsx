@@ -1,11 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import {
-  Marks,
-  getMarks,
-  deleteMarks,
-} from "../../services/marksService";
+import type { Marks } from "../../services/Marks";
+import { getMarks, deleteMarks } from "../../services/marksService";
 
 import "./viewmarks.css";
 

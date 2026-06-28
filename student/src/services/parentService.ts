@@ -1,3 +1,5 @@
+import { getStudents } from "./studentService";
+
 // ===============================
 // Parent Interface
 // ===============================
@@ -12,6 +14,9 @@ export interface Parent {
   email: string;
   phone: string;
   address: string;
+  photo?: string;
+  dob?: string;
+  altPhone?: string;
 }
 
 // ===============================
@@ -97,4 +102,38 @@ export const deleteParent = (
     STORAGE_KEY,
     JSON.stringify(parents)
   );
+};
+
+export const seedParents = (): void => {
+  const existing = getParents();
+
+  if (existing.length >= 100) {
+    return;
+  }
+
+  const students = getStudents();
+  const seedData: Parent[] = [...existing];
+  const startId = seedData.length > 0 ? Math.max(...seedData.map((item) => item.id)) + 1 : 1;
+
+  for (let index = seedData.length; index < 100; index += 1) {
+    const student = students[index];
+
+    if (!student) {
+      break;
+    }
+
+    seedData.push({
+      id: startId + (index - seedData.length),
+      parentName: `${student.name.split(" ")[0]} Family`,
+      parentId: `P${String(startId + (index - seedData.length)).padStart(3, "0")}`,
+      studentName: student.name,
+      relationship: index % 2 === 0 ? "Father" : "Mother",
+      occupation: index % 3 === 0 ? "Engineer" : index % 3 === 1 ? "Doctor" : "Business",
+      email: `${student.name.split(" ")[0].toLowerCase()}parent${startId + (index - seedData.length)}@example.com`,
+      phone: `8${String(100000000 + index).slice(1, 10)}`,
+      address: ["Delhi", "Mumbai", "Bengaluru", "Chennai", "Hyderabad", "Kolkata", "Pune", "Ahmedabad", "Jaipur", "Lucknow"][index % 10],
+    });
+  }
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(seedData));
 };

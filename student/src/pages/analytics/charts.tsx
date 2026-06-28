@@ -1,4 +1,4 @@
-import React from "react";
+ import React from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -47,38 +47,61 @@ const Charts: React.FC = () => {
   const attendance = getTotalAttendance();
   const marks = getTotalMarks();
 
-  const labels = [
-    "Students",
-    "Faculty",
-    "Parents",
-    "Attendance",
-    "Marks",
-  ];
-
-  const values = [
-    students,
-    faculty,
-    parents,
-    attendance,
-    marks,
-  ];
-
   const data = {
-    labels,
+    labels: [
+      "Students",
+      "Faculty",
+      "Parents",
+      "Attendance",
+      "Marks",
+    ],
+
     datasets: [
       {
         label: "Student Management System",
-        data: values,
-        backgroundColor: [
-          "#F7C14D",
-          "#42A5F5",
-          "#66BB6A",
-          "#EF5350",
-          "#AB47BC",
+
+        data: [
+          students,
+          faculty,
+          parents,
+          attendance,
+          marks,
         ],
-        borderWidth: 1,
+
+        backgroundColor: [
+          "#4CAF50",
+          "#2196F3",
+          "#FF9800",
+          "#9C27B0",
+          "#F44336",
+        ],
+
+        borderColor: [
+          "#388E3C",
+          "#1976D2",
+          "#F57C00",
+          "#7B1FA2",
+          "#D32F2F",
+        ],
+
+        borderWidth: 2,
       },
     ],
+  };
+
+  const options = {
+    responsive: true,
+
+    plugins: {
+      legend: {
+        position: "top" as const,
+      },
+
+      title: {
+        display: true,
+        text: "Student Management System Analytics",
+      },
+    },
   };
 
   return (
@@ -88,50 +111,24 @@ const Charts: React.FC = () => {
         Analytics Charts
       </h1>
 
-      {/* ================= BAR CHART ================= */}
-
       <div className="analytics-card">
-
         <h2>Bar Chart</h2>
-
-        <Bar data={data} />
-
+        <Bar data={data} options={options} />
       </div>
 
-      <br />
-
-      {/* ================= PIE CHART ================= */}
-
       <div className="analytics-card">
-
         <h2>Pie Chart</h2>
-
         <Pie data={data} />
-
       </div>
 
-      <br />
-
-      {/* ================= LINE CHART ================= */}
-
       <div className="analytics-card">
-
         <h2>Line Chart</h2>
-
-        <Line data={data} />
-
+        <Line data={data} options={options} />
       </div>
 
-      <br />
-
-      {/* ================= DOUGHNUT CHART ================= */}
-
       <div className="analytics-card">
-
         <h2>Doughnut Chart</h2>
-
         <Doughnut data={data} />
-
       </div>
 
       <div className="analytics-buttons">
@@ -144,9 +141,9 @@ const Charts: React.FC = () => {
 
         <button
           className="back-btn"
-          onClick={() => navigate("/analytics")}
+          onClick={() => navigate("/dashboard")}
         >
-          Back to Analytics
+          Back to Dashboard
         </button>
 
       </div>
