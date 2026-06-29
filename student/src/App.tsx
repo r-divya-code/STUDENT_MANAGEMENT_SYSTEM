@@ -7,13 +7,13 @@ import Register from "./pages/authentication/register";
 
 // ================= Dashboard =================
 
-import Dashboard from "./dashboard/Dashboard";
-import SuperAdminDashboard from "./dashboard/SuperAdminDashboard";
-import AdminDashboard from "./dashboard/AdminDashboard";
-import HODDashboard from "./dashboard/HODDashboard";
-import TeacherDashboard from "./dashboard/TeacherDashboard";
-import StudentDashboard from "./dashboard/StudentDashboard";
-import ParentDashboard from "./dashboard/ParentDashboard";
+import Dashboard from "./pages/analytics/dashboard/Dashboard";
+import SuperAdminDashboard from "./pages/analytics/dashboard/SuperAdminDashboard";
+import AdminDashboard from "./pages/analytics/dashboard/AdminDashboard";
+import HODDashboard from "./pages/analytics/dashboard/HODDashboard";
+import TeacherDashboard from "./pages/analytics/dashboard/TeacherDashboard";
+import StudentDashboard from "./pages/analytics/dashboard/StudentDashboard";
+import ParentDashboard from "./pages/analytics/dashboard/ParentDashboard";
 
 // ================= Student =================
 
