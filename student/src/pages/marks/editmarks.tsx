@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import type { Marks } from "../../services/Marks";
+import type { Marks } from "../../services/MarkService";
 import { getMarksById, updateMarks } from "../../services/marksService";
 
 import "./editmarks.css";
